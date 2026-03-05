@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>ChaosSchach v1.1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">ChaosSchach v1.1</div>
+        <div id="statusLine" class="brand-sub">Phase: —</div>
+      </div>
+      <div class="turn">
+        <div>Am Zug: <span id="turnSide">—</span></div>
+        <div>Zug: <span id="turnIndex">0</span></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="board-wrap">
+        <div id="board" class="board" aria-label="Brett"></div>
+        <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+        <div id="pieceLayer" class="piece-layer" aria-hidden="true"></div>
+
+        <div id="promoModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Promotion">
+          <div class="modal-card">
+            <div class="modal-title">Promotion</div>
+            <div class="modal-sub">Wähle eine Figur:</div>
+            <div class="promo-grid">
+              <button class="btn promo" data-promo="Q" title="Dame">♛</button>
+              <button class="btn promo" data-promo="R" title="Turm">♜</button>
+              <button class="btn promo" data-promo="N" title="Springer">♞</button>
+              <button class="btn promo" data-promo="M" title="Magier">✦</button>
+              <button class="btn promo" data-promo="K" title="König">♚</button>
+            </div>
+            <div class="modal-hint" id="promoHint">—</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-block">
+          <div class="panel-title">Zugsteuerung</div>
+          <div class="btn-row">
+            <button id="btnCancel" class="btn danger" title="Zug verwerfen">❌ Abbrechen</button>
+            <button id="btnCommit" class="btn ok" title="Zug beenden">✅ Commit</button>
+          </div>
+          <div class="btn-row">
+            <button id="btnUndo" class="btn" title="Undo (nur vor Commit)">Undo</button>
+            <button id="btnFlip" class="btn" title="Brett drehen">Flip View</button>
+            <button id="btnWeDo" class="btn" title="WeDo (Dummy)">WeDo</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="panel-title">Hinweis</div>
+          <div id="hint" class="hint">Klicke eine eigene Figur an. Ziel-Feld dann doppelklicken.</div>
+        </div>
+
+        <div class="panel-block">
+          <div class="panel-title">Bedienung (geräte-neutral)</div>
+          <ul class="help">
+            <li><b>Ausführen</b>: Ziel-Feld <b>doppelklicken</b> (auch Double-Tap).</li>
+            <li><b>Dame nach Schlag</b>: Swap ist <b>optional</b>. Für Swap: eigene Figur <b>doppelklicken</b>. Sonst Commit.</li>
+            <li><b>Turm geladen</b>: <b>Wurf per Drag</b> (Turm halten & 2 Felder orthogonal ziehen) oder normal ziehen.</li>
+            <li><b>Blau</b> = Zug/Aktion, <b>Rot</b> = Schlag.</li>
+          </ul>
+        </div>
+
+        <div class="panel-block">
+          <div class="panel-title">Debug</div>
+          <div class="btn-row">
+            <button id="btnDump" class="btn" title="dumpState()">dumpState()</button>
+            <button id="btnReset" class="btn" title="Neustart">Reset</button>
+          </div>
+          <pre id="debugOut" class="debug"></pre>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
